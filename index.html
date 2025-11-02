@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<!-- MOCKUP — Johns Electrics (Light theme • Teal + Coral) -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Johns Electrics — Trusted Electricians for Homes & Businesses</title>
+<meta name="theme-color" content="#0C5E66" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* Polar Day — Light palette */
+    --bg:#F7FAFC;            /* page background */
+    --surface:#FFFFFF;       /* cards */
+    --muted:#5A6573;         /* body text */
+    --text:#1D2430;          /* headings */
+    --border:#E6ECF2;        /* hairlines */
+
+    --teal:#16B1B8;          /* accent primary */
+    --teal-deep:#0C5E66;     /* accent dark */
+    --coral:#FF8966;         /* accent secondary */
+    --sun:#FFD166;
+
+    --shadow: 0 16px 40px rgba(13,48,56,.08), 0 1px 0 rgba(13,48,56,.08);
+    --radius:16px;
+    --ring: 0 0 0 6px rgba(22,177,184,.18);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--muted);
+    font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+  a{color:var(--teal-deep); text-decoration:none}
+  img{max-width:100%; display:block}
+  .container{max-width:1180px; margin:0 auto; padding:0 20px}
+
+  /* Scroll progress bar */
+  .progress{position:fixed; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg, var(--teal), var(--coral)); transform-origin:0 50%; transform:scaleX(0); z-index:80}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:70;
+    background:rgba(255,255,255,.8); backdrop-filter:saturate(1.2) blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0}
+  .brand{display:flex; align-items:center; gap:12px}
+  .mark{
+    height:54px; width:54px; border-radius:14px; display:grid; place-items:center;
+    background: radial-gradient(120% 120% at 20% 15%, #E7F7F8 0%, #fff 40%, #F6FFFF 100%);
+    border:1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .mark svg{width:28px; height:28px}
+  .brand-name{font-family:"Space Grotesk", Inter; color:var(--text); font-weight:800}
+
+  .navlinks{display:flex; gap:8px; flex-wrap:wrap}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:10px 16px; border-radius:999px; font-weight:700;
+    border:1px solid var(--border); color:var(--text); background:#fff;
+    box-shadow: 0 1px 0 rgba(0,0,0,.06);
+    transition: transform .15s ease, box-shadow .2s ease, background .15s ease;
+    cursor:pointer;
+  }
+  .btn:hover{ transform: translateY(-1px); box-shadow:var(--shadow) }
+  .btn-ghost{ background:transparent }
+  .btn-primary{
+    background: linear-gradient(180deg, var(--teal) 0%, #12A2A8 100%);
+    color:#fff; border-color:transparent;
+  }
+  .btn-secondary{
+    background: linear-gradient(180deg, var(--coral) 0%, #FF7950 100%);
+    color:#fff; border-color:transparent;
+  }
+
+  /* Hero */
+  .hero{ position:relative; padding:96px 0 64px; overflow:hidden }
+  .grid-hero{ display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:center }
+  .eyebrow{ font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-deep) }
+  h1{ font-family:"Space Grotesk", Inter; color:var(--text); font-weight:800; letter-spacing:-.4px;
+      font-size:clamp(34px,6.2vw,62px); line-height:1.05; margin:8px 0 10px }
+  .lead{ font-size:clamp(16px,2.2vw,20px); color:#2B3644; margin:0 0 14px }
+  .hero-cta{ display:flex; gap:10px; flex-wrap:wrap }
+  .badges{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px }
+  .badge{ padding:8px 12px; border-radius:999px; border:1px solid var(--border); background:#fff; font-weight:700; color:#34445A }
+
+  /* Morphing blob on right */
+  .blob-wrap{ position:relative; aspect-ratio:1/1; min-height:340px }
+  .blob{
+    position:absolute; inset:0; border-radius:50%;
+    background:
+      radial-gradient(60% 60% at 30% 30%, rgba(22,177,184,.5), rgba(22,177,184,.15) 60%, transparent 70%),
+      radial-gradient(60% 60% at 75% 35%, rgba(255,137,102,.45), rgba(255,137,102,.14) 60%, transparent 70%),
+      radial-gradient(70% 70% at 50% 80%, rgba(255,209,102,.35), rgba(255,209,102,.12) 60%, transparent 70%);
+    filter:saturate(1.1) blur(0.2px);
+    animation: blob 14s ease-in-out infinite;
+    box-shadow: 0 40px 120px rgba(12,94,102,.18);
+  }
+  @keyframes blob{
+    0%,100%{ border-radius:55% 45% 60% 40% / 52% 48% 52% 48%; transform:translate(0,0) rotate(0deg) }
+    50%{   border-radius:40% 60% 45% 55% / 55% 45% 55% 45%; transform:translate(2%, -2%) rotate(6deg) }
+  }
+
+  /* Marquee */
+  .marquee{
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg, #fff, #FBFEFF);
+    white-space:nowrap; overflow:hidden; padding:10px 0; color:#2E3A4A; font-weight:700;
+  }
+  .marquee span{ display:inline-block; padding:0 18px; animation: slide 18s linear infinite }
+  @keyframes slide{ from{ transform:translateX(0)} to{ transform:translateX(-50%)} }
+
+  /* Sections */
+  section{ padding:64px 0 }
+  .section-h{ font-family:"Space Grotesk",Inter; color:var(--text); font-size:clamp(24px,3.6vw,36px); font-weight:800; margin:0 0 10px }
+  .section-p{ margin:0 0 18px }
+
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px }
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px;
+    box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .2s ease;
+  }
+  .card:hover{ transform: translateY(-3px) }
+  .icon{
+    height:48px; width:48px; border-radius:12px; display:grid; place-items:center; margin-bottom:8px;
+    background: conic-gradient(from 180deg, rgba(22,177,184,.2), rgba(255,137,102,.2), rgba(255,209,102,.2), rgba(22,177,184,.2));
+    border:1px solid var(--border);
+  }
+
+  /* Gallery (masonry-ish with CSS columns) */
+  .gallery{ columns: 3 260px; column-gap:12px }
+  .shot{ break-inside: avoid; margin:0 0 12px; border-radius:14px; overflow:hidden; box-shadow: var(--shadow); border:1px solid var(--border) }
+  .shot img{ width:100%; height:auto }
+
+  /* Timeline (process) */
+  .timeline{ position:relative; padding-left:24px }
+  .timeline::before{ content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:#DFE9F0; border-radius:2px }
+  .step{ position:relative; margin:10px 0 18px; color:#2B3644 }
+  .dot{ position:absolute; left:-1px; top:4px; height:14px; width:14px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 4px rgba(22,177,184,.18) }
+  .step strong{ color:var(--text) }
+
+  /* Pricing */
+  .pricing{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px }
+  .price .tag{ display:inline-block; padding:6px 10px; border-radius:999px; background:#F2FFFE; color:var(--teal-deep); font-weight:800; margin-bottom:8px; border:1px solid var(--border) }
+  .price h3{ margin:0 0 4px; color:var(--text) }
+  .big{ font-family:"Space Grotesk",Inter; font-size:clamp(24px,4.2vw,36px); color:var(--text) }
+  .price ul{ margin:10px 0 0 18px; color:#2B3644 }
+  .recom{ border:1px solid #CCF2F1; background:linear-gradient(180deg, #F6FFFF, #FFFFFF) }
+  .recom .btn-primary{ background: linear-gradient(180deg, var(--coral) 0%, #FF7950 100%) }
+
+  /* FAQ / Contact */
+  .faq{ display:grid; grid-template-columns:1.2fr .8fr; gap:16px }
+  details{ background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px; box-shadow: var(--shadow) }
+  summary{ cursor:pointer; font-weight:800; color:var(--text) }
+  details[open]{ background:#FDFEFF }
+
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px }
+  label{ display:block; font-weight:700; color:var(--text) }
+  input, textarea, select{
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:#fff; color:#1F2A38;
+    box-shadow: 0 1px 0 rgba(0,0,0,.06); transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input:focus, textarea:focus, select:focus{ outline:none; box-shadow: var(--ring); border-color:#CFEFF0 }
+  textarea{ min-height:140px; resize:vertical }
+
+  /* Reveal */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .45s ease, transform .45s ease }
+  .reveal.in{ opacity:1; transform:none }
+  .stagger .card:nth-child(1){ transition-delay:.06s } .stagger .card:nth-child(2){ transition-delay:.12s } .stagger .card:nth-child(3){ transition-delay:.18s }
+  .pricing .card:nth-child(1){ transition-delay:.05s } .pricing .card:nth-child(2){ transition-delay:.12s } .pricing .card:nth-child(3){ transition-delay:.19s }
+
+  /* Footer */
+  footer{ border-top:1px solid var(--border); padding:26px 0; color:#3A4655 }
+
+  /* Responsive */
+  @media (max-width:1040px){ .grid-hero{ grid-template-columns:1fr } .faq{ grid-template-columns:1fr } .contact-grid{ grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <!-- spark icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Johns Electrics</div>
+          <div style="font-size:12px; font-weight:700; color:#2B3644">Certified • Insured • Local</div>
+        </div>
+      </div>
+      <div class="navlinks">
+        <a class="btn btn-ghost" href="#services">Services</a>
+        <a class="btn btn-ghost" href="#work">Work</a>
+        <a class="btn btn-ghost" href="#pricing">Pricing</a>
+        <a class="btn btn-ghost" href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="#contact">Get a quote</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container grid-hero">
+      <div>
+        <div class="eyebrow">Rewires • EV Chargers • Testing • 24/7</div>
+        <h1>Neat, safe electrical work with a premium finish.</h1>
+        <p class="lead">From consumer unit upgrades to full rewires and EV chargers—we deliver tidy installs, clearly priced, with certification as standard.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Request a free quote</a>
+          <a class="btn" href="#work" style="border-color:#DDE8EE">See installs</a>
+          <a class="btn btn-secondary" href="https://wa.me/447508402131?text=Hi%2C%20I%27d%20like%20a%20quote%20from%20Johns%20Electrics" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <div class="badges">
+          <span class="badge">EICR Certified</span>
+          <span class="badge">Domestic & Commercial</span>
+          <span class="badge">West Yorkshire & beyond</span>
+        </div>
+      </div>
+      <div class="blob-wrap">
+        <div class="blob" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-label="Credentials and highlights">
+    <span>Part P • NICEIC • NAPIT • EV Qualified • Landlord EICR • Consumer Unit Upgrades • Lighting Design • Smart Controls • Surge Protection • Emergency Call-outs • </span>
+    <span>Part P • NICEIC • NAPIT • EV Qualified • Landlord EICR • Consumer Unit Upgrades • Lighting Design • Smart Controls • Surge Protection • Emergency Call-outs • </span>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-h">Services</h2>
+      <p class="section-p">Everything from small fixes to large installations—delivered safely and to regulation.</p>
+      <div class="grid3 stagger">
+        <div class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E66" stroke-width="2"><path d="M4 12h16M7 8h10M9 16h6"/></svg>
+          </div>
+          <h3 style="color:var(--text); margin:0 0 6px">Lighting & Sockets</h3>
+          <p>Spotlights, pendants, garden lighting, extra sockets, and smart switches.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E66" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/></svg>
+          </div>
+          <h3 style="color:var(--text); margin:0 0 6px">EV Charger Install</h3>
+          <p>Home & workplace chargers with tidy runs, load calcs, and full testing.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E66" stroke-width="2"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          </div>
+          <h3 style="color:var(--text); margin:0 0 6px">Fault Finding</h3>
+          <p>Identify tripping circuits, overheating, poor connections—fast and tidy.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E66" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3 style="color:var(--text); margin:0 0 6px">Rewires</h3>
+          <p>Full/partial rewiring for performance, safety, and resale value.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E66" stroke-width="2"><path d="M6 3h12v4H6zM6 7v14m12-14v14M6 11h12M6 15h12"/></svg>
+          </div>
+          <h3 style="color:var(--text); margin:0 0 6px">EICR & Certificates</h3>
+          <p>Landlord and commercial reports with clear remedials.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C5E66" stroke-width="2"><path d="M12 22V12m0 0L4 4m8 8 8-8"/></svg>
+          </div>
+          <h3 style="color:var(--text); margin:0 0 6px">Consumer Units</h3>
+          <p>Modern RCBO/RCD protection, SPD, tidy labelling, certification.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="work">
+    <div class="container">
+      <h2 class="section-h">Recent installs</h2>
+      <p class="section-p">Swap these with your own images—keeps it visual and quick.</p>
+      <div class="gallery">
+        <figure class="shot reveal"><img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1400&auto=format&fit=crop" alt="Consumer unit wiring"></figure>
+        <figure class="shot reveal"><img src="https://images.unsplash.com/photo-1607408312210-9b1f9d8d8c8b?q=80&w=1400&auto=format&fit=crop" alt="Wallbox EV charger"></figure>
+        <figure class="shot reveal"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1400&auto=format&fit=crop" alt="Lighting install"></figure>
+        <figure class="shot reveal"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1400&auto=format&fit=crop" alt="Office sockets"></figure>
+        <figure class="shot reveal"><img src="https://images.unsplash.com/photo-1517242089942-3f0b6e64f79b?q=80&w=1400&auto=format&fit=crop" alt="Kitchen spotlights"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-h">Clear pricing</h2>
+      <p class="section-p">Fixed quotes where possible. No hidden extras.</p>
+      <div class="pricing">
+        <div class="card price reveal">
+          <span class="tag">Call-out</span>
+          <h3>Diagnostics</h3>
+          <div class="big">from £59</div>
+          <ul>
+            <li>Fault finding (first hour)</li>
+            <li>Safety checks</li>
+            <li>On-site fix if possible</li>
+          </ul>
+          <div style="margin-top:12px"><a class="btn" href="#contact">Request</a></div>
+        </div>
+        <div class="card price recom reveal">
+          <span class="tag">Popular</span>
+          <h3>EV Charger</h3>
+          <div class="big">from £699</div>
+          <ul>
+            <li>OZEV-ready install</li>
+            <li>Tidy run + testing</li>
+            <li>Home or workplace</li>
+          </ul>
+          <div style="margin-top:12px"><a class="btn btn-primary" href="#contact">Book install</a></div>
+        </div>
+        <div class="card price reveal">
+          <span class="tag">Project</span>
+          <h3>Rewire</h3>
+          <div class="big">POA</div>
+          <ul>
+            <li>Full/partial rewires</li>
+            <li>Lighting design</li>
+            <li>Certification included</li>
+          </ul>
+          <div style="margin-top:12px"><a class="btn" href="#contact">Get a quote</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section>
+    <div class="container">
+      <h2 class="section-h">How it works</h2>
+      <div class="timeline">
+        <div class="step reveal"><span class="dot"></span><strong>1) Tell us the job</strong>Use the form or WhatsApp—include photos if you can.</div>
+        <div class="step reveal"><span class="dot"></span><strong>2) Get a clear quote</strong>Fair pricing with a simple breakdown.</div>
+        <div class="step reveal"><span class="dot"></span><strong>3) We get it done</strong>Certified work, tidy finish, guaranteed.</div>
+        <div class="step reveal"><span class="dot"></span><strong>4) Aftercare</strong>We’re here for questions and future upgrades.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + CARD -->
+  <section id="faq">
+    <div class="container faq">
+      <div>
+        <h2 class="section-h">FAQ</h2>
+        <details class="reveal"><summary>Are you certified and insured?</summary><p>Yes—fully insured and Part P compliant. Certificates provided for all notifiable work.</p></details>
+        <details class="reveal"><summary>Do you do small jobs?</summary><p>Absolutely—from a single socket to a full rewire.</p></details>
+        <details class="reveal"><summary>Which areas do you cover?</summary><p>Bradford, Leeds, Bingley, and nearby West Yorkshire. Larger projects by request.</p></details>
+        <details class="reveal"><summary>Do you offer emergencies?</summary><p>Yes—24/7 emergency call-outs where possible.</p></details>
+      </div>
+      <div class="card reveal">
+        <strong style="font-family:'Space Grotesk',Inter; color:var(--text); font-size:20px">Need help today?</strong>
+        <p style="margin:8px 0 12px">Emergency call-outs across West Yorkshire.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn btn-primary" href="#contact">Get a quote</a>
+          <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://wa.me/447508402131?text=Hi%2C%20I%27d%20like%20a%20quote%20from%20Johns%20Electrics">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-h">Request a free quote</h2>
+      <p class="section-p">Tell us about the job and how to reach you.</p>
+      <div class="contact-grid">
+        <form class="card reveal" onsubmit="event.preventDefault(); alert('Mockup: form submission captured.');">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+            <div><label for="name">Name</label><input id="name" name="name" placeholder="Your name" required></div>
+            <div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px">
+            <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="+44 7…"></div>
+            <div>
+              <label for="service">Service</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select…</option>
+                <option>Lighting / sockets</option>
+                <option>Fault finding</option>
+                <option>Consumer unit</option>
+                <option>EV charger</option>
+                <option>Rewire</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label for="message">Project notes <span style="color:#9AA6B2">(type of property, location, timing, budget)</span></label>
+            <textarea id="message" name="message" placeholder="Tell us what you need…"></textarea>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px">
+            <button class="btn btn-primary" type="submit">Send request</button>
+            <a class="btn" target="_blank" rel="noopener" href="https://wa.me/447508402131?text=Hi%2C%20I%27d%20like%20a%20quote%20from%20Johns%20Electrics">WhatsApp instead</a>
+            <span style="font-size:12px; color:#647589">By sending, you agree to be contacted about your request.</span>
+          </div>
+        </form>
+
+        <div class="card reveal">
+          <strong style="font-family:'Space Grotesk',Inter; color:var(--text); font-size:20px">Contact details</strong>
+          <ul style="list-style:none; padding:0; margin:10px 0 0; color:#2B3644">
+            <li>📍 Bradford, West Yorkshire</li>
+            <li>📞 07508 402131</li>
+            <li>✉️ hello@johns-electrics.co.uk</li>
+            <li>🕒 Mon–Sat 8:00–18:00 (24/7 emergencies)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+    <span>© <span id="y"></span> Johns Electrics</span>
+    <span>Bradford • Leeds • Bingley</span>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // Scroll progress
+  const bar = document.getElementById('progress');
+  const onScroll = () => {
+    const t = document.documentElement, scrolled = (t.scrollTop) / (t.scrollHeight - t.clientHeight);
+    bar.style.transform = `scaleX(${scrolled})`;
+  };
+  onScroll(); addEventListener('scroll', onScroll, {passive:true});
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.14});
+  document.querySelectorAll('.reveal, .card').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
